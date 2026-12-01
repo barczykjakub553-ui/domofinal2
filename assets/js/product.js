@@ -77,11 +77,81 @@
   // gallery thumb switching (shop.js ran before this content existed)
   const gal = root.querySelector('[data-gallery]');
   const main = gal && gal.querySelector('#gal-main');
+  let current = 0;
+  const setActive = i => {
+    current = i;
+    main.src = imgs[i];
+    gal.querySelectorAll('.gal__thumb').forEach((x, j) => x.classList.toggle('is-active', j === i));
+  };
   if (gal && main) {
-    gal.querySelectorAll('.gal__thumb').forEach(t => t.addEventListener('click', () => {
-      main.src = t.dataset.full;
-      gal.querySelectorAll('.gal__thumb').forEach(x => x.classList.remove('is-active'));
-      t.classList.add('is-active');
-    }));
+    gal.querySelectorAll('.gal__thumb').forEach((t, i) => t.addEventListener('click', () => setActive(i)));
   }
+
+  /* ---------- lightbox: click main image → full, uncropped photo ---------- */
+  if (!main) return;
+  const multi = imgs.length > 1;
+  const lb = document.createElement('div');
+  lb.className = 'lightbox';
+  lb.setAttribute('role', 'dialog');
+  lb.setAttribute('aria-modal', 'true');
+  lb.setAttribute('aria-label', 'Powiększone zdjęcie: ' + p.name);
+  lb.innerHTML = `
+    <button class="lightbox__close" aria-label="Zamknij">&times;</button>
+    ${multi ? '<button class="lightbox__nav lightbox__nav--prev" aria-label="Poprzednie zdjęcie">&#8249;</button><button class="lightbox__nav lightbox__nav--next" aria-label="Następne zdjęcie">&#8250;</button>' : ''}
+    <figure class="lightbox__stage"><img class="lightbox__img" alt="${esc(p.name)}" /></figure>
+    ${multi ? '<div class="lightbox__count"></div>' : ''}`;
+  document.body.appendChild(lb);
+  const lbImg = lb.querySelector('.lightbox__img');
+  const lbCount = lb.querySelector('.lightbox__count');
+  let lastFocus = null;
+
+  const show = i => {
+    current = (i + imgs.length) % imgs.length;
+    lbImg.classList.remove('is-loaded');
+    lbImg.onload = () => lbImg.classList.add('is-loaded');
+    lbImg.src = imgs[current];
+    if (lbImg.complete) lbImg.classList.add('is-loaded');
+    if (lbCount) lbCount.textContent = `${current + 1} / ${imgs.length}`;
+  };
+  const open = () => {
+    lastFocus = document.activeElement;
+    show(current);
+    lb.classList.add('is-open');
+    document.documentElement.classList.add('lightbox-lock');
+    lb.querySelector('.lightbox__close').focus();
+  };
+  const close = () => {
+    lb.classList.remove('is-open');
+    document.documentElement.classList.remove('lightbox-lock');
+    setActive(current);
+    if (lastFocus) lastFocus.focus();
+  };
+
+  const mainWrap = gal.querySelector('.gallery__main');
+  mainWrap.classList.add('is-zoomable');
+  mainWrap.setAttribute('role', 'button');
+  mainWrap.setAttribute('tabindex', '0');
+  mainWrap.setAttribute('aria-label', 'Powiększ zdjęcie');
+  mainWrap.addEventListener('click', open);
+  mainWrap.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+
+  lb.addEventListener('click', e => {
+    if (e.target.closest('.lightbox__nav--prev')) show(current - 1);
+    else if (e.target.closest('.lightbox__nav--next')) show(current + 1);
+    else if (!e.target.closest('.lightbox__img')) close();   // backdrop or ×
+  });
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('is-open')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft' && multi) show(current - 1);
+    else if (e.key === 'ArrowRight' && multi) show(current + 1);
+  });
+  let touchX = null;
+  lb.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', e => {
+    if (touchX === null || !multi) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+    touchX = null;
+  });
 })();

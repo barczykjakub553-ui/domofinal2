@@ -1,0 +1,204 @@
+# Domokoncept — konfiguracja serwera (Apache / LiteSpeed na SeoHost)
+# Wygenerowane automatycznie. Przekierowania 301 ze starej strony (WordPress) na nową.
+
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# --- nigdy nie serwuj katalogu .git (gdyby przypadkiem został wgrany)
+RewriteRule (^|/)\.git(/|$) - [R=404,L]
+
+# --- jeden adres strony: https i bez www (działa też na subdomenie testowej)
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L,NE]
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L,NE]
+
+# --- stare strony informacyjne
+RewriteRule ^kontakt/?$ /info/kontakt.html [R=301,L]
+RewriteRule ^comfino/?$ /info/comfino.html [R=301,L]
+RewriteRule ^o-salonie/?$ /info/o-nas.html [R=301,L]
+RewriteRule ^polityka-prywatnosci/?$ /info/polityka-prywatnosci.html [R=301,L]
+RewriteRule ^regulamin/?$ /info/regulamin.html [R=301,L]
+RewriteRule ^pomoc/?$ /info/pomoc.html [R=301,L]
+# strony marek -> Marki
+RewriteRule ^(fameg|sits|comforty|fargotex|aris|take-me-home|paged|puff|woody-woody|poduszkowcy|kosicka|loft|kaspa)/?$ /info/marki.html [R=301,L]
+RewriteRule ^(producent|marka)(/.*)?$ /info/marki.html [R=301,L]
+# koszyk, konto itp. (WooCommerce) -> sklep
+RewriteRule ^(koszyk|checkout|request-quote|wishlist|my-account|moje-zapisane-karty|sprawdzanie-statusu-platnosci|szczegoly-twojej-platnosci)(/.*)?$ /sklep/ [R=301,L]
+RewriteRule ^sklep/(page|feed)(/.*)?$ /sklep/ [R=301,L]
+
+# --- blog (baza wiedzy)
+RewriteRule ^blog/(page|feed)(/.*)?$ /blog/ [R=301,L]
+RewriteRule ^baza-wiedzy/?$ /blog/ [R=301,L]
+RewriteRule ^baza-wiedzy/(category|page|feed)(/.*)?$ /blog/ [R=301,L]
+RewriteRule ^baza-wiedzy/sofy-modulowe-aris-concept-wybierz-ekskluzywne-meble-do-salonu/?$ /blog/ [R=301,L]
+RewriteRule ^baza-wiedzy/([^/]+)/?$ /blog/article.html?a=$1 [R=301,L,NE]
+
+# --- kategorie produktów
+RewriteRule ^produkty/gotowe-aranzacje/(sypialnia|salon|jadalnia|przedpokoj)(/.*)?$ /aranzacje/a-$1.html [R=301,L]
+RewriteRule ^produkty/gotowe-aranzacje(/.*)?$ /aranzacje/ [R=301,L]
+RewriteRule ^produkty/sofy/sofa-modulowa(/.*)?$ /sklep/k-sofy-modulowe.html [R=301,L]
+RewriteRule ^produkty/meble/system-modulowy(/.*)?$ /sklep/k-sofy-modulowe.html [R=301,L]
+RewriteRule ^produkty/sofy(/.*)?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkty/meble/narozniki(/.*)?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkty/meble/stoly-rozkladane(/.*)?$ /sklep/k-stoly.html [R=301,L]
+RewriteRule ^produkty/meble/stoly(/.*)?$ /sklep/k-stoly.html [R=301,L]
+RewriteRule ^produkty/meble/stoliki-i-lawy(/.*)?$ /sklep/k-stoliki.html [R=301,L]
+RewriteRule ^produkty/krzesla-barowe-i-hokery(/.*)?$ /sklep/k-hokery.html [R=301,L]
+RewriteRule ^produkty/meble/hokery(/.*)?$ /sklep/k-hokery.html [R=301,L]
+RewriteRule ^produkty/krzesla(/.*)?$ /sklep/k-krzesla.html [R=301,L]
+RewriteRule ^produkty/fotele(/.*)?$ /sklep/k-fotele.html [R=301,L]
+RewriteRule ^produkty/meble/komody-rtv(/.*)?$ /sklep/k-komody.html [R=301,L]
+RewriteRule ^produkty/meble/komody(/.*)?$ /sklep/k-komody.html [R=301,L]
+RewriteRule ^produkty/meble/szafki(/.*)?$ /sklep/k-komody.html [R=301,L]
+RewriteRule ^produkty/oswietlenie(/.*)?$ /sklep/k-oswietlenie.html [R=301,L]
+RewriteRule ^produkty/dywany(/.*)?$ /sklep/k-dywany.html [R=301,L]
+RewriteRule ^produkty/dodatki(/.*)?$ /sklep/k-dodatki.html [R=301,L]
+RewriteRule ^produkty/outlet(/.*)?$ /sklep/k-outlet.html [R=301,L]
+RewriteRule ^produkty/meble(/.*)?$ /sklep/k-meble.html [R=301,L]
+RewriteRule ^produkty(/.*)?$ /sklep/ [R=301,L]
+
+# --- produkty, których nie ma na nowej stronie (116) -> ich kategoria
+RewriteRule ^produkt/aranzacja\-sofa\-tribeca/?$ /sklep/k-meble.html [R=301,L]
+RewriteRule ^produkt/arne\-stol\-do\-jadalni/?$ /sklep/k-stoly.html [R=301,L]
+RewriteRule ^produkt/axel\-nowoczesny\-stol/?$ /sklep/k-stoly.html [R=301,L]
+RewriteRule ^produkt/bergamo\-naroznik/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/betty\-sofa\-narozna/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/cubic/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/energy\-energy\-system\-modulowy/?$ /sklep/k-sofy-modulowe.html [R=301,L]
+RewriteRule ^produkt/fotel\-comforty\-oyster\-obrotowy/?$ /sklep/k-fotele.html [R=301,L]
+RewriteRule ^produkt/fotel\-fancy/?$ /sklep/k-fotele.html [R=301,L]
+RewriteRule ^produkt/fotel\-flexi/?$ /sklep/k-fotele.html [R=301,L]
+RewriteRule ^produkt/fotel\-fresco/?$ /sklep/k-fotele.html [R=301,L]
+RewriteRule ^produkt/fotel\-jazz/?$ /sklep/k-krzesla.html [R=301,L]
+RewriteRule ^produkt/fotel\-oyster\-lounge/?$ /sklep/k-fotele.html [R=301,L]
+RewriteRule ^produkt/fotel\-rix/?$ /sklep/k-fotele.html [R=301,L]
+RewriteRule ^produkt/fotel\-see\-me/?$ /sklep/k-fotele.html [R=301,L]
+RewriteRule ^produkt/fotel\-signo\-2/?$ /sklep/k-fotele.html [R=301,L]
+RewriteRule ^produkt/fotel\-tempo/?$ /sklep/k-fotele.html [R=301,L]
+RewriteRule ^produkt/fotel\-vogue/?$ /sklep/k-krzesla.html [R=301,L]
+RewriteRule ^produkt/fumio/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/gili\-naroznik/?$ /sklep/k-fotele.html [R=301,L]
+RewriteRule ^produkt/hoker\-h\-2160/?$ /sklep/k-hokery.html [R=301,L]
+RewriteRule ^produkt/hoker\-paged\-zap/?$ /sklep/k-hokery.html [R=301,L]
+RewriteRule ^produkt/hoker\-stolek\-barowy\-paged\-a\-4313\-corte/?$ /sklep/k-hokery.html [R=301,L]
+RewriteRule ^produkt/hustawka\-swing\-i\-iwona\-kosicka\-design/?$ /sklep/k-meble.html [R=301,L]
+RewriteRule ^produkt/java\-naroznik/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/java\-sofa/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/krzeslo\-a\-april/?$ /sklep/k-krzesla.html [R=301,L]
+RewriteRule ^produkt/krzeslo\-a\-april\-2/?$ /sklep/k-krzesla.html [R=301,L]
+RewriteRule ^produkt/krzeslo\-a\-april\-3/?$ /sklep/k-krzesla.html [R=301,L]
+RewriteRule ^produkt/krzeslo\-a\-dub/?$ /sklep/k-krzesla.html [R=301,L]
+RewriteRule ^produkt/krzeslo\-b\-dub/?$ /sklep/k-krzesla.html [R=301,L]
+RewriteRule ^produkt/krzeslo\-lorem\-paged/?$ /sklep/k-krzesla.html [R=301,L]
+RewriteRule ^produkt/krzeslo\-paged\-a\-3701\-hip\-twarde/?$ /sklep/k-krzesla.html [R=301,L]
+RewriteRule ^produkt/krzeslo\-paged\-a\-3702\-hip\-tapicerowane/?$ /sklep/k-krzesla.html [R=301,L]
+RewriteRule ^produkt/krzeslo\-paged\-a\-4312\-corte/?$ /sklep/k-krzesla.html [R=301,L]
+RewriteRule ^produkt/krzeslo\-paged\-b\-3701\-hip\-twarde/?$ /sklep/k-krzesla.html [R=301,L]
+RewriteRule ^produkt/krzeslo\-paged\-b\-3702\-hip\-tapicerowane/?$ /sklep/k-krzesla.html [R=301,L]
+RewriteRule ^produkt/krzeslo\-sen\-b\-3210/?$ /sklep/k-krzesla.html [R=301,L]
+RewriteRule ^produkt/krzeslo\-swan\-a\-8280/?$ /sklep/k-krzesla.html [R=301,L]
+RewriteRule ^produkt/krzeslo\-swan\-b\-8280/?$ /sklep/k-krzesla.html [R=301,L]
+RewriteRule ^produkt/krzeslo\-tolo\-a\-2160\-2/?$ /sklep/k-krzesla.html [R=301,L]
+RewriteRule ^produkt/krzeslo\-tolo\-paged\-a\-2160\-tapicerowane/?$ /sklep/k-krzesla.html [R=301,L]
+RewriteRule ^produkt/krzeslo\-tuk\-2/?$ /sklep/k-krzesla.html [R=301,L]
+RewriteRule ^produkt/lupo\-stol\-debowy/?$ /sklep/k-stoly.html [R=301,L]
+RewriteRule ^produkt/lusso\-naroznik\-modulowy/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/m\-dub\-paged/?$ /sklep/k-krzesla.html [R=301,L]
+RewriteRule ^produkt/maya\-komoda/?$ /sklep/k-komody.html [R=301,L]
+RewriteRule ^produkt/minimalistyczna\-komoda\-rtv\-elta\-trzydrzwiowa/?$ /sklep/k-komody.html [R=301,L]
+RewriteRule ^produkt/minimalistyczna\-szafka\-rtv\-maya/?$ /sklep/k-komody.html [R=301,L]
+RewriteRule ^produkt/modulowa\-sofa\-etheral/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/molino\-sofa\-modulowa/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/momento\-system\-modulowy\-2/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/naroznik\-miyo/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/naroznik\-prestige/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/naroznik\-sprint/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/nowoczesna\-sofa\-modulowa\-symbio/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/orlando\-160\-240\-rozkladany/?$ /sklep/k-stoly.html [R=301,L]
+RewriteRule ^produkt/paged\-zap/?$ /sklep/k-hokery.html [R=301,L]
+RewriteRule ^produkt/rm58\-classic/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/rm58\-matte/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/rm58\-soft\-na\-nogach\-stalowych/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/rubik\-szafka\-nocna/?$ /sklep/k-komody.html [R=301,L]
+RewriteRule ^produkt/rubio\-stol\-do\-malego\-salonu/?$ /sklep/k-stoly.html [R=301,L]
+RewriteRule ^produkt/salon\-naroznik\-lusso/?$ /sklep/k-meble.html [R=301,L]
+RewriteRule ^produkt/salon\-sofa\-modulowa\-sprint/?$ /sklep/k-meble.html [R=301,L]
+RewriteRule ^produkt/sofa\-betty/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/sofa\-biggby\-2/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/sofa\-canbera/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/sofa\-diplomate\-2/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/sofa\-diva/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/sofa\-dream\-2/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/sofa\-fresco\-2/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/sofa\-fusion\-wood/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/sofa\-ghost/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/sofa\-la\-paz/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/sofa\-levit/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/sofa\-livorno/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/sofa\-luksusowa\-bovary/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/sofa\-lupo/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/sofa\-miyo\-2/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/sofa\-modulowa\-murano/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/sofa\-modulowa\-tetris\-284\-x\-266\-outlet/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/sofa\-mondello/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/sofa\-naroznik\-amazing/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/sofa\-pesto/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/sofa\-simple/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/sofa\-simple\-see\-me\-2/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/sofa\-sprint\-aris/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/sofa\-tempo\-2/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/sofa\-tevere\-2/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/sofa\-time/?$ /sklep/k-sofy.html [R=301,L]
+RewriteRule ^produkt/stol\-delgado/?$ /sklep/k-stoly.html [R=301,L]
+RewriteRule ^produkt/stol\-denver\-rozkladany/?$ /sklep/k-stoly.html [R=301,L]
+RewriteRule ^produkt/stol\-mezzo/?$ /sklep/k-stoly.html [R=301,L]
+RewriteRule ^produkt/stol\-mezzo\-rozkladany/?$ /sklep/k-stoly.html [R=301,L]
+RewriteRule ^produkt/stol\-mr\-w/?$ /sklep/k-stoly.html [R=301,L]
+RewriteRule ^produkt/stol\-okragly\-rozkladany/?$ /sklep/k-stoly.html [R=301,L]
+RewriteRule ^produkt/stol\-orlando\-rozkladany/?$ /sklep/k-stoly.html [R=301,L]
+RewriteRule ^produkt/stol\-paged\-s\-4230\-lof/?$ /sklep/k-stoly.html [R=301,L]
+RewriteRule ^produkt/stol\-paged\-s\-prop\-2/?$ /sklep/k-stoly.html [R=301,L]
+RewriteRule ^produkt/stol\-paged\-s\-prop\-3/?$ /sklep/k-stoly.html [R=301,L]
+RewriteRule ^produkt/stol\-rotondo\-130cm/?$ /sklep/k-stoly.html [R=301,L]
+RewriteRule ^produkt/stol\-rozkladany\-paged\-lorem\-dab/?$ /sklep/k-stoly.html [R=301,L]
+RewriteRule ^produkt/stol\-tavolo\-rozkladany/?$ /sklep/k-stoly.html [R=301,L]
+RewriteRule ^produkt/stolik\-boxer/?$ /sklep/k-stoliki.html [R=301,L]
+RewriteRule ^produkt/stolik\-cavalier/?$ /sklep/k-stoliki.html [R=301,L]
+RewriteRule ^produkt/stolik\-cheval/?$ /sklep/k-stoliki.html [R=301,L]
+RewriteRule ^produkt/stolik\-dama/?$ /sklep/k-stoliki.html [R=301,L]
+RewriteRule ^produkt/stolik\-icon/?$ /sklep/k-stoliki.html [R=301,L]
+RewriteRule ^produkt/stolik\-narvik/?$ /sklep/k-stoliki.html [R=301,L]
+RewriteRule ^produkt/stolik\-pocket/?$ /sklep/k-stoliki.html [R=301,L]
+RewriteRule ^produkt/stolik\-tour/?$ /sklep/k-stoliki.html [R=301,L]
+RewriteRule ^produkt/szafka\-rtv\-smart\-13\-ffvf /sklep/k-komody.html [R=301,L]
+RewriteRule ^produkt/tavolo\-owalny/?$ /sklep/k-stoly.html [R=301,L]
+RewriteRule ^produkt/tavolo\-stol/?$ /sklep/k-stoly.html [R=301,L]
+RewriteRule ^produkt/tribeca/?$ /sklep/k-sofy.html [R=301,L]
+
+# --- pozostałe produkty: /produkt/<slug>/ -> /sklep/product.html?p=<slug>
+RewriteRule ^produkt/([^/]+)/?$ /sklep/product.html?p=$1 [R=301,L,NE]
+RewriteRule ^produkt/?$ /sklep/ [R=301,L]
+</IfModule>
+
+# --- kompresja i cache (zdjęcia rzadko się zmieniają; CSS ma wersję ?v=)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/xml application/xml text/plain
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 1 hour"
+  ExpiresByType application/json "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>

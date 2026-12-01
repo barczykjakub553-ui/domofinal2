@@ -47,7 +47,7 @@
 
   root.innerHTML = `
     <section class="page-hero page-hero--tight">
-      <div class="container"><nav class="breadcrumb"><a href="../sklep/">Sklep</a> <span>/</span> <a href="../sklep/k-${p.catSlug}.html">${esc(p.catTitle)}</a> <span>/</span> ${esc(p.name)}</nav></div>
+      <div class="container product-crumbs"><nav class="breadcrumb"><a href="../sklep/">Sklep</a> <span>/</span> <a href="../sklep/k-${p.catSlug}.html">${esc(p.catTitle)}</a> <span>/</span> ${esc(p.name)}</nav><button type="button" class="filters__search" data-search-open aria-label="Szukaj produktów"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><span>Szukaj</span></button></div>
     </section>
     <section class="section section--flush">
       <div class="container product-single">
@@ -64,6 +64,7 @@
             <a href="tel:+48511891500" class="btn btn--ghost" data-cursor-hover>Zadzwoń · 511 891 500</a>
           </div>
           <ul class="product-single__meta">
+            ${p.brand ? `<li><span>Producent</span><span><a href="../sklep/k-${p.catSlug}.html?producent=${encodeURIComponent(p.brand)}">${esc(p.brand)}</a></span></li>` : ''}
             <li><span>Kategoria</span><span>${esc(p.catsMeta)}</span></li>
             <li><span>Raty</span><span>0% z Comfino</span></li>
             <li><span>Salon</span><span>Szczecin · 5 min od centrum</span></li>

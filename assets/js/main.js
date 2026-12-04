@@ -185,13 +185,34 @@
   /* ---------- 8. Mobile menu ---------- */
   const burger = document.querySelector('[data-burger]');
   const nav = document.querySelector('[data-nav]');
-  burger?.addEventListener('click', () => {
-    const open = nav.classList.toggle('is-open');
-    burger.setAttribute('aria-expanded', open);
-  });
-  nav?.querySelectorAll('.nav__link').forEach(l => l.addEventListener('click', () => {
-    nav.classList.remove('is-open'); burger.setAttribute('aria-expanded', 'false');
-  }));
+  if (burger && nav) {
+    const hdr = burger.closest('.header');
+    // contact strip at the bottom of the mobile panel (hidden on desktop via CSS)
+    const kontakt = (nav.querySelector('a[href$="kontakt.html"]') || {}).getAttribute?.('href') || 'info/kontakt.html';
+    const extra = document.createElement('div');
+    extra.className = 'nav__extra';
+    extra.innerHTML = `<a href="${kontakt}#napisz" class="btn">Napisz do nas</a>` +
+      '<a href="tel:+48511891500" class="btn btn--ghost">Zadzwoń · 511 891 500</a>' +
+      '<small>Pon–Pt 10:00–18:00</small>';
+    nav.appendChild(extra);
+    const backdrop = document.createElement('div');
+    backdrop.className = 'nav-backdrop';
+    document.body.appendChild(backdrop);
+
+    const setMenu = open => {
+      nav.classList.toggle('is-open', open);
+      backdrop.classList.toggle('is-open', open);
+      hdr?.classList.toggle('menu-open', open);
+      document.documentElement.classList.toggle('menu-lock', open);
+      burger.setAttribute('aria-expanded', open);
+      burger.setAttribute('aria-label', open ? 'Zamknij menu' : 'Menu');
+    };
+    burger.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+    backdrop.addEventListener('click', () => setMenu(false));
+    nav.querySelectorAll('a').forEach(l => l.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); burger.focus(); } });
+    matchMedia('(min-width: 921px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+  }
 
   /* ---------- 9. Cookie consent (RODO) ---------- */
   (function cookies() {

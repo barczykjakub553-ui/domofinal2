@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Kontakt — Domokoncept salon meblowy Szczecin. Telefon, e-mail, godziny otwarcia." />
+  <meta name="description" content="Kontakt — Domokoncept. Napisz do nas albo zadzwoń: doradztwo, wycena i dostawa mebli." />
   <title>Kontakt — Domokoncept</title>
   <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="64x64" href="../images/favicon/favicon-64.png" />
@@ -12,14 +12,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/styles.css?v=8" />
+  <link rel="stylesheet" href="../assets/css/styles.css?v=9" />
 </head>
 <body>
   <div class="cursor" data-cursor aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"></div></div>
   <div class="progress" data-progress aria-hidden="true"></div>
   <div class="topbar"><div class="container topbar__inner">
-    <span>Salon meblowy w Szczecinie · niespełna 5 minut od centrum</span>
-    <span class="topbar__hours">Pon–Pt 10:30–17:00 · Sob 10:00–14:00</span>
+    <span>Meble polskich i skandynawskich marek · <a href="../info/kontakt.html#napisz">Napisz do nas</a></span>
+    <span class="topbar__hours">Pon–Pt 10:00–18:00</span>
   </div></div>
   <header class="header header--solid" data-header>
     <div class="container header__inner">
@@ -49,7 +49,7 @@
       <div class="container">
         <nav class="breadcrumb" data-reveal><a href="../index.html">Home</a> <span>/</span> Kontakt</nav>
         <h1 class="page-hero__title" data-reveal>Kontakt</h1>
-        <p class="page-hero__sub" data-reveal>Zadzwoń, napisz albo po prostu wpadnij na kawę </p>
+        <p class="page-hero__sub" data-reveal>Napisz albo zadzwoń — doradzimy, przygotujemy wycenę i zorganizujemy dostawę </p>
       </div>
     </section>
     <section class="section section--flush"><div class="container contact-grid">
@@ -57,25 +57,26 @@
         <div class="contact-block" data-reveal><h4>Telefon</h4><a href="tel:+48511891500">+48 511 891 500</a></div>
         <div class="contact-block" data-reveal><h4>E-mail</h4><a href="mailto:salon@domokoncept.pl">salon@domokoncept.pl</a></div>
         <div class="contact-block" data-reveal><h4>Instagram</h4><a href="https://instagram.com/domokoncept" target="_blank" rel="noopener">@domokoncept</a></div>
-        <div class="contact-block" data-reveal><h4>Salon</h4><p>Szczecin · niespełna 5 minut od centrum</p></div>
-        <div class="contact-block" data-reveal><h4>Godziny otwarcia</h4>
+        <div class="contact-block" data-reveal><h4>Jesteśmy dostępni</h4>
           <ul class="hours">
-            <li><span>Pon</span><span>12:00 – 17:00</span></li>
-            <li><span>Wt – Pt</span><span>10:30 – 17:00</span></li>
-            <li><span>Sob</span><span>10:00 – 14:00</span></li>
-            <li><span>Niedz</span><span>nieczynne</span></li>
+            <li><span>Pon – Pt</span><span>10:00 – 18:00</span></li>
           </ul>
         </div>
       </div>
-      <div class="contact-map" data-reveal>
-        <iframe title="Mapa dojazdu do Domokoncept" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://www.google.com/maps?q=Domokoncept%20Szczecin&output=embed"></iframe>
-      </div>
+      <form class="contact-form" id="napisz" data-contact-form data-reveal>
+        <h2 class="contact-form__title">Napisz do nas</h2>
+        <p class="contact-form__lead">Zapytaj o produkt, tkaniny, wymiary albo dostawę. Odpowiemy najszybciej, jak to możliwe.</p>
+        <label>Imię<input name="name" type="text" autocomplete="name" required /></label>
+        <label>E-mail lub telefon<input name="contact" type="text" autocomplete="email" required /></label>
+        <label>Wiadomość<textarea name="message" rows="6" required></textarea></label>
+        <button class="btn" type="submit" data-cursor-hover>Wyślij wiadomość</button>
+        <p class="contact-form__note">Po kliknięciu otworzy się Twój program pocztowy z gotową wiadomością do <a href="mailto:salon@domokoncept.pl">salon@domokoncept.pl</a>.</p>
+      </form>
     </div></section>
   </main>
   <footer class="footer">
     <div class="container footer__grid">
-      <div class="footer__brand"><span class="logo">DOMOKONCEPT</span><p>…inna strona wnętrza. Salon meblowy w Szczecinie.</p></div>
+      <div class="footer__brand"><span class="logo">DOMOKONCEPT</span><p>…inna strona wnętrza. Meble polskich i skandynawskich marek.</p></div>
       <div class="footer__col"><h4>Sklep</h4>
         <a href="../sklep/k-sofy.html" data-cursor-hover>Sofy i narożniki</a>
         <a href="../sklep/k-stoly.html" data-cursor-hover>Stoły</a>
@@ -94,12 +95,27 @@
       <div class="footer__col"><h4>Kontakt</h4>
         <a href="tel:+48511891500" data-cursor-hover>+48 511 891 500</a>
         <a href="mailto:salon@domokoncept.pl" data-cursor-hover>salon@domokoncept.pl</a>
-        <a href="../info/kontakt.html" data-cursor-hover>Szczecin · 5 min od centrum</a>
+        <a href="../info/kontakt.html#napisz" data-cursor-hover>Napisz do nas</a>
         <a href="https://instagram.com/domokoncept" target="_blank" rel="noopener" data-cursor-hover>Instagram</a></div>
     </div>
-    <div class="container footer__bar"><span>© 2026 Domokoncept — salon meblowy w Szczecinie.</span><span>Poczuj się jak u siebie w domu.</span></div>
+    <div class="container footer__bar"><span>© 2026 Domokoncept — meble polskich i skandynawskich marek.</span><span>Poczuj się jak u siebie w domu.</span></div>
   </footer>
   <script src="../assets/js/main.js"></script>
   <script src="../assets/js/shop.js?v=2"></script>
+  <script>
+  /* "Napisz do nas": prefill from ?produkt= and send via the visitor's mail app (static site, no server). */
+  (() => {
+    const f = document.querySelector('[data-contact-form]');
+    if (!f) return;
+    const prod = new URLSearchParams(location.search).get('produkt');
+    if (prod) f.message.value = 'Dzień dobry, proszę o informacje o produkcie: ' + prod + '\n\n';
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      const subject = prod ? 'Zapytanie: ' + prod : 'Wiadomość ze strony domokoncept.pl';
+      const body = f.message.value.trim() + '\n\n— ' + f.name.value.trim() + '\nKontakt: ' + f.contact.value.trim();
+      location.href = 'mailto:salon@domokoncept.pl?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    });
+  })();
+  </script>
 </body>
 </html>

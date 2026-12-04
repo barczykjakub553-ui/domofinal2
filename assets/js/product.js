@@ -20,7 +20,7 @@
 
   document.title = p.name + ' — Domokoncept';
   const md = document.querySelector('meta[name="description"]');
-  if (md) md.content = p.name + ' — Domokoncept, salon meblowy Szczecin. Oferta na zapytanie.';
+  if (md) md.content = p.name + ' — Domokoncept. Oferta na zapytanie — napisz do nas.';
 
   const imgs = (p.imgs && p.imgs.length) ? p.imgs : [p.img];
   const thumbs = imgs.length > 1
@@ -60,14 +60,14 @@
           <div class="product-single__price">Oferta na zapytanie</div>
           ${lead}
           <div class="product-single__cta">
-            <a href="../info/kontakt.html" class="btn" data-cursor-hover>Zapytaj o produkt</a>
+            <a href="../info/kontakt.html?produkt=${encodeURIComponent(p.name)}#napisz" class="btn" data-cursor-hover>Zapytaj o produkt</a>
             <a href="tel:+48511891500" class="btn btn--ghost" data-cursor-hover>Zadzwoń · 511 891 500</a>
           </div>
           <ul class="product-single__meta">
             ${p.brand ? `<li><span>Producent</span><span><a href="../sklep/k-${p.catSlug}.html?producent=${encodeURIComponent(p.brand)}">${esc(p.brand)}</a></span></li>` : ''}
             <li><span>Kategoria</span><span>${esc(p.catsMeta)}</span></li>
             <li><span>Raty</span><span>0% z Comfino</span></li>
-            <li><span>Salon</span><span>Szczecin · 5 min od centrum</span></li>
+            <li><span>Kontakt</span><span>Pon–Pt 10:00–18:00 · <a href="../info/kontakt.html?produkt=${encodeURIComponent(p.name)}#napisz">napisz do nas</a></span></li>
           </ul>
         </div>
       </div>

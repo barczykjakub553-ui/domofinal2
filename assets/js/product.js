@@ -73,7 +73,10 @@
       </div>
     </section>
     ${full}
+    <div data-swatch-slot></div>
     ${relHtml}`;
+
+  renderSwatches(p).catch(() => {});
 
   // gallery thumb switching (shop.js ran before this content existed)
   const gal = root.querySelector('[data-gallery]');
@@ -155,4 +158,95 @@
     if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
     touchX = null;
   });
+
+  /* ---------- wzorniki: fabric / wood-finish swatches from assets/data/wzorniki.json ---------- */
+  async function renderSwatches(p) {
+    const slot = root.querySelector('[data-swatch-slot]');
+    if (!slot) return;
+    const data = await (await fetch('../assets/data/wzorniki.json')).json();
+    const rule = (data.rules || []).find(r => r.brand === p.brand && (!r.cats || r.cats.includes(p.catSlug)));
+    const samplers = rule ? rule.samplers.map(k => Object.assign({ key: k }, data.samplers[k])).filter(s => s.collections) : [];
+    if (!samplers.length) { slot.remove(); return; }
+
+    const IMG = '../images/wzorniki/';
+    const isWood = s => s.key.endsWith('drewno');
+    const heading = samplers.every(isWood) ? 'Wybarwienia drewna' : samplers.some(isWood) ? 'Tkaniny i wybarwienia' : 'Tkaniny i kolory';
+    const inquiry = extra => `../info/kontakt.html?produkt=${encodeURIComponent(p.name + (extra ? ' — ' + extra : ''))}#napisz`;
+    const askBtn = root.querySelector('.product-single__cta .btn');
+
+    // small hint in the summary, next to the CTA
+    const cta = root.querySelector('.product-single__cta');
+    if (cta) cta.insertAdjacentHTML('afterend',
+      `<a class="product-swatch-link" href="#wzornik"><span class="product-swatch-link__dots" aria-hidden="true">${
+        samplers[0].collections[0].swatches.slice(0, 4).map(s => `<img src="${IMG}${samplers[0].key}/${esc(s[0])}" alt="" />`).join('')
+      }</span>Zobacz dostępne ${samplers.every(isWood) ? 'wybarwienia' : 'tkaniny i kolory'}</a>`);
+
+    slot.outerHTML = `
+    <section class="section section--flush swatches" id="wzornik">
+      <div class="container">
+        <header class="section__head"><p class="eyebrow">Wzorniki · personalizacja</p><h2 class="section__title">${heading}</h2></header>
+        ${samplers.length > 1 ? `<div class="sw-tabs" role="tablist">${samplers.map((s, i) =>
+          `<button type="button" role="tab" class="sw-tab" data-sampler="${i}" aria-selected="${i === 0}">${esc(s.tab)}</button>`).join('')}</div>` : ''}
+        <div class="sw-body" data-sw-body></div>
+      </div>
+    </section>`;
+    const sec = root.querySelector('#wzornik');
+    const body = sec.querySelector('[data-sw-body]');
+    let si = 0, ci = 0;
+
+    const collLabel = c => c.group ? `<small>${esc(c.group.replace('Grupa ', 'gr. ').replace('Kat. ', 'kat. '))}</small>` : '';
+    const drawSampler = () => {
+      const s = samplers[si];
+      body.innerHTML = `
+        <div class="sw-colls" role="listbox" aria-label="Kolekcja">${s.collections.map((x, i) =>
+          `<button type="button" class="sw-coll" role="option" data-coll="${i}" aria-selected="${i === ci}">${esc(x.name)}${collLabel(x)}</button>`).join('')}</div>
+        <div class="sw-detail" data-sw-detail></div>`;
+      drawColl();
+    };
+    const drawColl = () => {
+      const s = samplers[si], c = s.collections[ci];
+      body.querySelectorAll('.sw-coll').forEach((b, j) => b.setAttribute('aria-selected', String(j === ci)));
+      const meta = [c.maker, c.group].filter(Boolean).map(esc).join(' · ');
+      const spec = (c.spec || []).map(([k, v]) => `<li><span>${esc(k)}</span><span>${esc(v)}</span></li>`).join('');
+      body.querySelector('[data-sw-detail]').innerHTML = `
+          <div class="sw-detail__head">
+            <div><h3 class="sw-detail__title">${esc(c.name)}</h3>${meta ? `<p class="sw-detail__meta">${meta}</p>` : ''}</div>
+            ${spec ? `<ul class="sw-spec">${spec}</ul>` : ''}
+          </div>
+          ${c.note ? `<p class="sw-detail__note">${esc(c.note)}</p>` : ''}
+          <div class="sw-grid">${c.swatches.map((w, i) =>
+            `<button type="button" class="sw" data-sw="${i}" aria-pressed="false" title="${esc(c.name + ' ' + w[1])}">
+              <img loading="lazy" src="${IMG}${s.key}/${esc(w[0])}" alt="${esc(c.name + ' ' + w[1])}" width="140" height="140" />
+              <span class="sw__name">${esc(w[1])}</span>${w[2] ? `<span class="sw__sub">${esc(w[2])}</span>` : ''}
+            </button>`).join('')}</div>
+          <div class="sw-pick" data-sw-pick hidden></div>
+          <p class="sw-foot">${esc(s.note || '')} <a href="${esc(s.pdf)}" target="_blank" rel="noopener">Pobierz pełny wzornik (PDF, ${esc(s.pdfSize)})</a></p>`;
+      if (askBtn) askBtn.href = inquiry('');
+    };
+    const choose = i => {
+      const s = samplers[si], c = s.collections[ci], w = c.swatches[i];
+      body.querySelectorAll('.sw').forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+      const what = `${isWood(s) ? 'wybarwienie' : 'tkanina'}: ${c.name} ${w[1]}${c.group ? ', ' + c.group.toLowerCase() : ''}`;
+      const box = body.querySelector('[data-sw-pick]');
+      box.hidden = false;
+      box.innerHTML = `<img src="${IMG}${s.key}/${esc(w[0])}" alt="" />
+        <div class="sw-pick__txt"><small>Wybrano</small><strong>${esc(c.name)} · ${esc(w[1])}</strong>${w[2] ? `<span>${esc(w[2])}</span>` : ''}</div>
+        <a class="btn" href="${inquiry(what)}">Zapytaj o ten wariant</a>`;
+      if (askBtn) askBtn.href = inquiry(what);
+    };
+
+    sec.addEventListener('click', e => {
+      const tab = e.target.closest('[data-sampler]');
+      if (tab) {
+        si = +tab.dataset.sampler; ci = 0;
+        sec.querySelectorAll('.sw-tab').forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+        drawSampler(); return;
+      }
+      const coll = e.target.closest('[data-coll]');
+      if (coll) { ci = +coll.dataset.coll; drawColl(); return; }
+      const sw = e.target.closest('[data-sw]');
+      if (sw) choose(+sw.dataset.sw);
+    });
+    drawSampler();
+  }
 })();

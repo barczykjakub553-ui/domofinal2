@@ -31,6 +31,8 @@ Otwórz https://test.domokoncept.pl i odśwież z pominięciem cache: **Ctrl + F
 - [ ] Dowolny produkt → „Zapytaj o produkt” otwiera formularz z wpisaną nazwą produktu.
 - [ ] Sklep → filtr **Producent** i lupa **Szukaj** działają.
 - [ ] Zdjęcie produktu po kliknięciu powiększa się w całości.
+- [ ] Krzesło Paged (np. TUK 4) i sofa Vilmers → sekcja **wzornika** z kolekcjami tkanin/wybarwień;
+      po kliknięciu próbki „Zapytaj o ten wariant” wpisuje kolor do formularza, link „Pobierz pełny wzornik (PDF)” działa.
 - [ ] Nieistniejący adres, np. https://test.domokoncept.pl/xyz → ładna strona 404.
 
 Jeśli coś wygląda po staremu, to najczęściej cache przeglądarki: Ctrl + F5 albo okno incognito.

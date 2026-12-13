@@ -1,6 +1,6 @@
 # Jak wgrać nową paczkę na test.domokoncept.pl
 
-Paczka: `C:\Users\barcz\Documents\GitHub\domokoncept-test.zip` (ok. 640 MB, 2509 plików).
+Paczka: `C:\Users\barcz\Documents\GitHub\domokoncept-test.zip` (ok. 650 MB, 3745 plików).
 To wersja **testowa**: `robots.txt` blokuje Google, więc strona testowa nie trafi do wyszukiwarki.
 Strona na żywo (domokoncept.pl) zostaje nietknięta.
 

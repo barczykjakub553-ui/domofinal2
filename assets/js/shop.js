@@ -1,6 +1,19 @@
 /* Domokoncept — product gallery, listing producer filter + sort, product search. No dependencies. */
 (() => {
-  const DATA_URL = new URL('../data/products.json', document.currentScript.src).href;
+  /* data loader: assets/data/<name>.js sets window.DK_DATA[name]; <script> works on any host and from disk (file://), unlike fetch() */
+  const DATA_BASE = new URL('../data/', document.currentScript.src).href;
+  const pending = {};
+  window.DKLoad = name => {
+    const D = window.DK_DATA || {};
+    if (D[name]) return Promise.resolve(D[name]);
+    return pending[name] || (pending[name] = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = DATA_BASE + name + '.js?v=20261213';
+      s.onload = () => (window.DK_DATA && window.DK_DATA[name]) ? resolve(window.DK_DATA[name]) : reject(new Error(name));
+      s.onerror = () => { delete pending[name]; s.remove(); reject(new Error(name)); };
+      document.head.appendChild(s);
+    }));
+  };
   const SHOP_URL = new URL('../../sklep/', document.currentScript.src).href;
   const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const fold = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l');
@@ -22,7 +35,7 @@
 
   /* ---------- product search (magnifier → overlay) ---------- */
   let index = null;
-  const loadIndex = () => index || (index = fetch(DATA_URL).then(r => r.json()).then(d =>
+  const loadIndex = () => index || (index = window.DKLoad('products').then(d =>
     Object.entries(d).map(([slug, p]) => ({
       slug, name: p.name, img: p.img, brand: p.brand || '', cat: p.catTitle || '', outlet: p.outlet,
       key: fold([p.name, p.brand, p.catsMeta || p.catTitle, slug.replace(/-/g, ' ')].join(' '))

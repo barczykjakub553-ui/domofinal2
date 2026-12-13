@@ -1,4 +1,4 @@
-/* Domokoncept — renders a single product page from products.json (?p=<slug>).
+/* Domokoncept — renders a single product page from assets/data/products.js (?p=<slug>).
    Replaces ~800 static p-*.html files with one template + one JSON. */
 (async () => {
   const root = document.getElementById('product-root');
@@ -6,14 +6,14 @@
   const esc = s => (s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const notFound = () => {
     root.innerHTML = '<section class="page-hero"><div class="container">' +
-      '<nav class="breadcrumb"><a href="../">Home</a> <span>/</span> <a href="../sklep/">Sklep</a></nav>' +
+      '<nav class="breadcrumb"><a href="../index.html">Home</a> <span>/</span> <a href="../sklep/index.html">Sklep</a></nav>' +
       '<h1 class="page-hero__title">Nie znaleziono produktu</h1>' +
-      '<p class="page-hero__sub"><a href="../sklep/">← Wróć do sklepu</a></p></div></section>';
+      '<p class="page-hero__sub"><a href="../sklep/index.html">← Wróć do sklepu</a></p></div></section>';
   };
 
   const slug = new URLSearchParams(location.search).get('p');
   let index;
-  try { index = await (await fetch('../assets/data/products.json')).json(); }
+  try { index = await window.DKLoad('products'); }
   catch (e) { notFound(); return; }
   const p = slug && index[slug];
   if (!p) { notFound(); return; }
@@ -47,7 +47,7 @@
 
   root.innerHTML = `
     <section class="page-hero page-hero--tight">
-      <div class="container product-crumbs"><nav class="breadcrumb"><a href="../sklep/">Sklep</a> <span>/</span> <a href="../sklep/k-${p.catSlug}.html">${esc(p.catTitle)}</a> <span>/</span> ${esc(p.name)}</nav><button type="button" class="filters__search" data-search-open aria-label="Szukaj produktów"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><span>Szukaj</span></button></div>
+      <div class="container product-crumbs"><nav class="breadcrumb"><a href="../sklep/index.html">Sklep</a> <span>/</span> <a href="../sklep/k-${p.catSlug}.html">${esc(p.catTitle)}</a> <span>/</span> ${esc(p.name)}</nav><button type="button" class="filters__search" data-search-open aria-label="Szukaj produktów"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><span>Szukaj</span></button></div>
     </section>
     <section class="section section--flush">
       <div class="container product-single">
@@ -159,11 +159,11 @@
     touchX = null;
   });
 
-  /* ---------- wzorniki: fabric / wood-finish swatches from assets/data/wzorniki.json ---------- */
+  /* ---------- wzorniki: fabric / wood-finish swatches from assets/data/wzorniki.js ---------- */
   async function renderSwatches(p) {
     const slot = root.querySelector('[data-swatch-slot]');
     if (!slot) return;
-    const data = await (await fetch('../assets/data/wzorniki.json')).json();
+    const data = await window.DKLoad('wzorniki');
     const rule = (data.rules || []).find(r => r.brand === p.brand && (!r.cats || r.cats.includes(p.catSlug)));
     const samplers = rule ? rule.samplers.map(k => Object.assign({ key: k }, data.samplers[k])).filter(s => s.collections) : [];
     if (!samplers.length) { slot.remove(); return; }

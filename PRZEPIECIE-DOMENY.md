@@ -1,7 +1,7 @@
 # Przepięcie domokoncept.pl ze starego WordPressa na nową stronę
 
 Paczka na żywo: `C:\Users\barcz\Documents\GitHub\domokoncept-live.zip`
-(ok. 495 MB, 4465 plików, `robots.txt` **wpuszcza** Google i wskazuje `sitemap.xml`).
+(ok. 563 MB, 4695 plików, `robots.txt` **wpuszcza** Google i wskazuje `sitemap.xml`).
 
 Paczka testowa: `C:\Users\barcz\Documents\GitHub\domokoncept-test.zip`
 (ta sama strona, ale `robots.txt` blokuje Google). Ta wersja idzie **tylko** na test.domokoncept.pl.
@@ -21,7 +21,7 @@ Najlepiej robić to wieczorem albo w weekend.
 2. Zapisz sobie 5–10 adresów starej strony, które ludzie znają lub które są w Google:
    wpisz w Google `site:domokoncept.pl` i skopiuj kilka linków (strona główna, kontakt, jakieś produkty).
    Posłużą do sprawdzenia przekierowań w kroku 8.
-3. Miej pod ręką paczkę `domokoncept-live.zip` (ok. 495 MB; wysyłanie może potrwać kilkanaście minut).
+3. Miej pod ręką paczkę `domokoncept-live.zip` (ok. 563 MB; wysyłanie może potrwać kilkanaście minut).
 
 ## 1. Kopia zapasowa starej strony (obowiązkowo)
 
@@ -93,14 +93,17 @@ domains/domokoncept.pl/
 Zwykle nic nie trzeba robić. Jeśli zobaczysz „403 Forbidden”:
 foldery mają mieć uprawnienia **755**, pliki **644** (Menedżer plików → zaznacz → **Uprawnienia/Chmod**).
 
-## 6. Certyfikat SSL (https)
+## 6. Certyfikat SSL (https) — nic nie trzeba robić
 
-1. DirectAdmin → **Certyfikaty SSL** (SSL Certificates) dla domokoncept.pl.
-2. Powinien być aktywny certyfikat Let's Encrypt dla `domokoncept.pl` **i** `www.domokoncept.pl`
-   (stary WordPress już go używał, więc zwykle nic nie trzeba zmieniać).
-3. Jeśli go nie ma albo wygasł: wybierz **Let's Encrypt**, zaznacz obie nazwy → **Zapisz**, odczekaj kilka minut.
-4. Upewnij się, że opcja **„Wymuś SSL” / „Force SSL”** jest włączona albo nieustawiona — `.htaccess`
-   i tak sam przekierowuje na https.
+Sprawdzone 17.12.2026: domokoncept.pl, www.domokoncept.pl i test.domokoncept.pl mają ważny
+certyfikat Let's Encrypt `*.domokoncept.pl` (ważny do 22.01.2027, odnawia się sam).
+Certyfikat jest przypięty do domeny, nie do plików, więc podmiana plików go nie rusza.
+
+⚠️ Ekran „Zarządzaj certyfikatami” z serwerem `srv30991.seohost.com.pl` i komunikatem
+„System ACME jest wyłączony” dotyczy **serwera SeoHost, nie Twojej domeny** — niczego tam nie klikaj.
+
+Tylko gdyby po przepięciu przeglądarka pokazała ostrzeżenie o certyfikacie: DirectAdmin →
+**Certyfikaty SSL** przy domenie domokoncept.pl → Let's Encrypt dla `domokoncept.pl` i `www.domokoncept.pl` → Zapisz.
 
 ## 7. Sprawdzenie strony (od razu po kroku 4)
 
@@ -112,6 +115,10 @@ Otwieraj w **oknie incognito** albo odświeżaj **Ctrl + F5** (inaczej przegląd
 - [ ] Sklep → dowolna kategoria → filtr **Producent** i lupa **Szukaj** działają.
 - [ ] Dowolny produkt: zdjęcia, powiększenie zdjęcia, „Zapytaj o produkt” otwiera formularz z nazwą produktu.
 - [ ] Sofa Vilmers i krzesło Paged → sekcja **wzornika**, link „Pobierz pełny wzornik (PDF)” działa.
+- [ ] Sofa Vilmers (np. Boston), produkt SITS lub Comforty → pod przyciskami „Do pobrania: Karta produktu…”,
+      niżej ramka **Karta produktu**; „Otwórz kartę” otwiera PDF z wymiarami.
+- [ ] Marki → kliknięcie kafelka (np. Vilmers) otwiera wszystkie produkty marki; filtr **Kategoria** działa.
+- [ ] Na tablecie (iPad): przyciski na pasku od razu otwierają strony, menu nie zasłania treści.
 - [ ] Kontakt → „Wyślij” otwiera program pocztowy z adresem `salon@domokoncept.pl`
       (formularz działa przez pocztę klienta, nie wysyła sam z serwera).
 - [ ] Baza wiedzy → dowolny artykuł się otwiera.
@@ -131,7 +138,9 @@ i od klientów nie dają błędu. Sprawdź kilka (w incognito):
 | https://domokoncept.pl/o-salonie/ | O nas |
 | https://domokoncept.pl/regulamin/ | Regulamin |
 | https://domokoncept.pl/koszyk/ | Sklep |
-| https://domokoncept.pl/paged/ | Marki |
+| https://domokoncept.pl/marka/sits/ | Wszystkie produkty SITS |
+| https://domokoncept.pl/aris/ | Marki |
+| https://domokoncept.pl/paged/ | Wszystkie produkty Paged |
 | https://domokoncept.pl/baza-wiedzy/ | Baza wiedzy |
 | https://domokoncept.pl/produkty/gotowe-aranzacje/salon/ | Aranżacja salonu |
 | https://domokoncept.pl/produkty/sofy/sofa-modulowa/ | Sofy modułowe |

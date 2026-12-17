@@ -1,6 +1,6 @@
 # Jak wgrać nową paczkę na test.domokoncept.pl
 
-Paczka: `C:\Users\barcz\Documents\GitHub\domokoncept-test.zip` (ok. 495 MB, 4465 plików).
+Paczka: `C:\Users\barcz\Documents\GitHub\domokoncept-test.zip` (ok. 563 MB, 4695 plików).
 To wersja **testowa**: `robots.txt` blokuje Google, więc strona testowa nie trafi do wyszukiwarki.
 Strona na żywo (domokoncept.pl) zostaje nietknięta.
 
@@ -33,6 +33,8 @@ Otwórz https://test.domokoncept.pl i odśwież z pominięciem cache: **Ctrl + F
 - [ ] Zdjęcie produktu po kliknięciu powiększa się w całości.
 - [ ] Krzesło Paged (np. TUK 4) i sofa Vilmers → sekcja **wzornika** z kolekcjami tkanin/wybarwień;
       po kliknięciu próbki „Zapytaj o ten wariant” wpisuje kolor do formularza, link „Pobierz pełny wzornik (PDF)” działa.
+- [ ] Produkt Vilmers/SITS/Comforty → „Karta produktu” (PDF) otwiera się.
+- [ ] Marki → kafelek marki pokazuje wszystkie jej produkty.
 - [ ] Nieistniejący adres, np. https://test.domokoncept.pl/xyz → ładna strona 404.
 
 Jeśli coś wygląda po staremu, to najczęściej cache przeglądarki: Ctrl + F5 albo okno incognito.

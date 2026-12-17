@@ -1,6 +1,6 @@
 # Jak wgrać nową paczkę na test.domokoncept.pl
 
-Paczka: `C:\Users\barcz\Documents\GitHub\domokoncept-test.zip` (ok. 650 MB, 3745 plików).
+Paczka: `C:\Users\barcz\Documents\GitHub\domokoncept-test.zip` (ok. 495 MB, 4465 plików).
 To wersja **testowa**: `robots.txt` blokuje Google, więc strona testowa nie trafi do wyszukiwarki.
 Strona na żywo (domokoncept.pl) zostaje nietknięta.
 
@@ -40,7 +40,7 @@ Jeśli coś wygląda po staremu, to najczęściej cache przeglądarki: Ctrl + F5
 ## Strona na żywo (później, dopiero po Twojej akceptacji)
 
 Na domokoncept.pl potrzebna będzie **osobna paczka** z prawdziwym `robots.txt` (wpuszcza Google)
-— przygotuję ją, gdy zatwierdzisz wersję testową. Wtedy w skrócie:
+— gotowa jako `domokoncept-live.zip`. Dokładne kroki: `PRZEPIECIE-DOMENY.md`. W skrócie:
 stare pliki WordPressa przenosimy do folderu `_stara_strona`, wgrywamy nową paczkę do
 `domains/domokoncept.pl/public_html`, sprawdzamy SSL i przekierowania, a na koniec zgłaszamy
 `sitemap.xml` w Google Search Console.

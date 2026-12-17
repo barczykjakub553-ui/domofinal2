@@ -27,6 +27,10 @@ RewriteRule ^polityka-prywatnosci/?$ /info/polityka-prywatnosci.html [R=301,L]
 RewriteRule ^regulamin/?$ /info/regulamin.html [R=301,L]
 RewriteRule ^pomoc/?$ /info/pomoc.html [R=301,L]
 # strony marek -> Marki
+# strony marek: stare /<marka>/ i /marka/<marka>/ -> lista wszystkich produktow marki
+RewriteRule ^(?:(?:producent|marka)/)?(vilmers|sits|comforty|paged|fameg|flexlux|selfia|take-me-home|szyszka|tamm-room|fargotex|loftdecora|doki|thoro|iwona-kosicka)/?$ /sklep/m-$1.html [R=301,L]
+RewriteRule ^(?:(?:producent|marka)/)?kosicka/?$ /sklep/m-iwona-kosicka.html [R=301,L]
+RewriteRule ^(?:(?:producent|marka)/)?loft(?:-decora)?/?$ /sklep/m-loftdecora.html [R=301,L]
 RewriteRule ^(fameg|sits|comforty|fargotex|aris|take-me-home|paged|puff|woody-woody|poduszkowcy|kosicka|loft|kaspa)/?$ /info/marki.html [R=301,L]
 RewriteRule ^(producent|marka)(/.*)?$ /info/marki.html [R=301,L]
 # koszyk, konto itp. (WooCommerce) -> sklep

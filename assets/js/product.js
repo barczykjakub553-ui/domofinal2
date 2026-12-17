@@ -11,6 +11,10 @@
       '<p class="page-hero__sub"><a href="../sklep/index.html">← Wróć do sklepu</a></p></div></section>';
   };
 
+  /* brand -> its page listing every product of that brand (sklep/m-<slug>.html) */
+  const BRAND_PAGE = { 'Vilmers': 'vilmers', 'SITS': 'sits', 'Comforty': 'comforty', 'Paged': 'paged', 'Fameg': 'fameg',
+    'Flexlux': 'flexlux', 'Selfia': 'selfia', 'Take Me Home': 'take-me-home', 'Szyszka': 'szyszka', 'Tamm Room': 'tamm-room',
+    'Fargotex': 'fargotex', 'LoftDecora': 'loftdecora', 'Doki': 'doki', 'Thoro': 'thoro', 'Iwona Kosicka': 'iwona-kosicka' };
   const slug = new URLSearchParams(location.search).get('p');
   let index;
   try { index = await window.DKLoad('products'); }
@@ -33,6 +37,28 @@
   const full = desc.length > 1
     ? '<section class="section section--flush product-desc"><div class="container"><h2>Opis produktu</h2>' +
       desc.slice(1).map(d => `<p>${esc(d)}</p>`).join('') + '</div></section>'
+    : '';
+
+  /* karta produktu: manufacturer's PDF data sheet (dimensions, modules, materials) from assets/pdf/karty/ */
+  const model = p.name.replace(/\s+[–-]\s+Domokoncept.*$/i, '').replace(/\s+(Vilmers|SITS|Comforty)\b.*$/i, '').trim();
+  const sheet = p.card ? {
+    href: '../assets/pdf/karty/' + p.card.f,
+    title: 'Karta produktu ' + model,
+    info: `PDF · ${p.card.lang === 'PL' ? 'po polsku' : 'po angielsku'} · ${p.card.kb >= 1024 ? (p.card.kb / 1024).toFixed(1).replace('.', ',') + ' MB' : p.card.kb + ' KB'}`
+  } : null;
+  const PDF_ICON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6m-3-3 3 3 3-3"/></svg>';
+  const sheetLink = sheet
+    ? `<a class="product-sheet-link" href="${sheet.href}" target="_blank" rel="noopener" data-cursor-hover>${PDF_ICON}<span>Do pobrania: <strong>${esc(sheet.title)}</strong> <small>(${sheet.info})</small></span></a>`
+    : '';
+  const sheetSection = sheet
+    ? `<section class="section section--flush product-sheet" id="karta-produktu"><div class="container"><div class="product-sheet__box">
+        <div class="product-sheet__icon">${PDF_ICON}</div>
+        <div class="product-sheet__text"><p class="eyebrow">Karta produktu</p><h2>${esc(sheet.title)}</h2>
+          <p>Wymiary, warianty i materiały — oficjalna karta producenta ${esc(p.brand || '')}. <small>${sheet.info}</small></p></div>
+        <div class="product-sheet__actions">
+          <a class="btn" href="${sheet.href}" target="_blank" rel="noopener" data-cursor-hover>Otwórz kartę</a>
+          <a class="btn btn--ghost" href="${sheet.href}" download data-cursor-hover>Pobierz PDF</a>
+        </div></div></div></section>`
     : '';
 
   const card = q => `      <a class="product product--link" href="../sklep/product.html?p=${q.slug}" data-cursor-hover data-name="${esc(q.name)}">
@@ -63,8 +89,9 @@
             <a href="../info/kontakt.html?produkt=${encodeURIComponent(p.name)}#napisz" class="btn" data-cursor-hover>Zapytaj o produkt</a>
             <a href="tel:+48511891500" class="btn btn--ghost" data-cursor-hover>Zadzwoń · 511 891 500</a>
           </div>
+          ${sheetLink}
           <ul class="product-single__meta">
-            ${p.brand ? `<li><span>Producent</span><span><a href="../sklep/k-${p.catSlug}.html?producent=${encodeURIComponent(p.brand)}">${esc(p.brand)}</a></span></li>` : ''}
+            ${p.brand ? `<li><span>Producent</span><span><a href="${BRAND_PAGE[p.brand] ? `../sklep/m-${BRAND_PAGE[p.brand]}.html` : `../sklep/k-${p.catSlug}.html?producent=${encodeURIComponent(p.brand)}`}">${esc(p.brand)}</a></span></li>` : ''}
             <li><span>Kategoria</span><span>${esc(p.catsMeta)}</span></li>
             <li><span>Raty</span><span>0% z Comfino</span></li>
             <li><span>Kontakt</span><span>Pon–Pt 10:00–18:00 · <a href="../info/kontakt.html?produkt=${encodeURIComponent(p.name)}#napisz">napisz do nas</a></span></li>
@@ -73,6 +100,7 @@
       </div>
     </section>
     ${full}
+    ${sheetSection}
     <div data-swatch-slot></div>
     ${relHtml}`;
 

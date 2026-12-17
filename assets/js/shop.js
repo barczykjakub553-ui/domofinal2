@@ -8,7 +8,7 @@
     if (D[name]) return Promise.resolve(D[name]);
     return pending[name] || (pending[name] = new Promise((resolve, reject) => {
       const s = document.createElement('script');
-      s.src = DATA_BASE + name + '.js?v=20261213';
+      s.src = DATA_BASE + name + '.js?v=20261217';
       s.onload = () => (window.DK_DATA && window.DK_DATA[name]) ? resolve(window.DK_DATA[name]) : reject(new Error(name));
       s.onerror = () => { delete pending[name]; s.remove(); reject(new Error(name)); };
       document.head.appendChild(s);
@@ -124,29 +124,35 @@
   sBtn.innerHTML = ICON_SEARCH + '<span>Szukaj</span>';
   bar.insertBefore(sBtn, bar.firstChild);
 
-  // producer select, built from the brands present on this page
-  let brandSel = null;
-  const brands = {};
-  items.forEach(el => { const b = el.dataset.brand; if (b) brands[b] = (brands[b] || 0) + 1; });
-  const names = Object.keys(brands).sort((a, b) => a.localeCompare(b, 'pl'));
-  if (names.length > 1) {
+  // select filters built from the values present on this page:
+  // producer (category pages, data-brand) and category (brand pages, data-cat)
+  const params = new URLSearchParams(location.search);
+  const makeFilter = (attr, id, label, all, param) => {
+    const counts = {};
+    items.forEach(el => { const v = el.dataset[attr]; if (v) counts[v] = (counts[v] || 0) + 1; });
+    const vals = Object.keys(counts).sort((a, b) => a.localeCompare(b, 'pl'));
+    if (vals.length < 2) return null;
     const g = document.createElement('div');
     g.className = 'filters__group';
-    g.innerHTML = '<label for="f-brand">Producent</label><select id="f-brand"><option value="">Wszyscy producenci</option>' +
-      names.map(b => `<option value="${esc(b)}">${esc(b)} (${brands[b]})</option>`).join('') + '</select>';
+    g.innerHTML = `<label for="${id}">${label}</label><select id="${id}"><option value="">${all}</option>` +
+      vals.map(v => `<option value="${esc(v)}">${esc(v)} (${counts[v]})</option>`).join('') + '</select>';
     const sortGroup = sort && sort.closest('.filters__group');
     bar.insertBefore(g, sortGroup || bar.querySelector('.filters__count'));
-    brandSel = g.querySelector('select');
-    const fromUrl = new URLSearchParams(location.search).get('producent');
-    if (fromUrl && brands[fromUrl]) brandSel.value = fromUrl;
-  }
+    const sel = g.querySelector('select');
+    const v = params.get(param);
+    if (v && counts[v]) sel.value = v;
+    return { sel, attr, param };
+  };
+  const filters = [
+    makeFilter('brand', 'f-brand', 'Producent', 'Wszyscy producenci', 'producent'),
+    makeFilter('cat', 'f-cat', 'Kategoria', 'Wszystkie kategorie', 'kategoria')
+  ].filter(Boolean);
 
   const apply = () => {
-    const b = brandSel ? brandSel.value : '';
     let vis = items.slice();
     if (sort && sort.value === 'name') vis.sort((x, y) => x.dataset.name.localeCompare(y.dataset.name, 'pl'));
     vis.forEach(el => {
-      el.hidden = !!b && el.dataset.brand !== b;
+      el.hidden = filters.some(f => f.sel.value && el.dataset[f.attr] !== f.sel.value);
       grid.appendChild(el);
     });
     const n = items.filter(el => !el.hidden).length;
@@ -154,12 +160,13 @@
       countEl.textContent = n;
       if (countEl.nextSibling) countEl.nextSibling.textContent = ' ' + plural(n);
     }
-    if (brandSel) {
+    if (filters.length) {
       const u = new URL(location.href);
-      if (b) u.searchParams.set('producent', b); else u.searchParams.delete('producent');
+      filters.forEach(f => { if (f.sel.value) u.searchParams.set(f.param, f.sel.value); else u.searchParams.delete(f.param); });
       history.replaceState(null, '', u);
     }
   };
   if (sort) sort.addEventListener('change', apply);
-  if (brandSel) { brandSel.addEventListener('change', apply); if (brandSel.value) apply(); }
+  filters.forEach(f => f.sel.addEventListener('change', apply));
+  if (filters.some(f => f.sel.value)) apply();
 })();
